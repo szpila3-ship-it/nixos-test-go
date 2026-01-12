@@ -75,4 +75,17 @@
   
   # CPU Governor - performance dla gaming
   powerManagement.cpuFreqGovernor = "schedutil";  # lub "performance" dla max FPS
+
+  # Automatyczne ustawienie TDP przy starcie systemu
+  systemd.services.legion-tdp-startup = {
+    description = "Set Legion Go TDP on startup";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-modules-load.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --stapm-limit=15000 --fast-limit=20000 --slow-limit=15000 --tctl-temp=90";
+      RemainAfterExit = true;
+    };
+  };
+
 }
