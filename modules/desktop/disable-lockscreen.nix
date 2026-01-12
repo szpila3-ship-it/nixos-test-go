@@ -1,0 +1,18 @@
+{ pkgs, ... }:
+
+{
+  programs.dconf.enable = true;
+
+  services.desktopManager.gnome.extraGSettingsOverrides = ''
+    [org.gnome.desktop.screensaver]
+    lock-enabled=false
+
+    [org.gnome.desktop.session]
+    idle-delay=uint32 0
+
+    [org.gnome.settings-daemon.plugins.power]
+    sleep-inactive-ac-type='nothing'
+    sleep-inactive-battery-type='nothing'
+  '';
+}
+
