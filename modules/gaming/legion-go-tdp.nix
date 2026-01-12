@@ -2,6 +2,10 @@
 
 {
   #### 🎮 Legion Go - TDP Control & Power Management ####
+
+   # Moduł kernel dla AMD Ryzen SMU
+  boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ];
+  boot.kernelModules = [ "ryzen_smu" ];
   
   # RyzenAdj dla kontroli TDP
   environment.systemPackages = with pkgs; [
